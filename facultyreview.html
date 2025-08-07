@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Review BD - Rate & Review University Professors in Bangladesh</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .rating-stars {
+            direction: rtl;
+            unicode-bidi: bidi-override;
+        }
+        .rating-stars input {
+            display: none;
+        }
+        .rating-stars label {
+            color: #ddd;
+            font-size: 1.5rem;
+            padding: 0 2px;
+            cursor: pointer;
+        }
+        .rating-stars input:checked ~ label,
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label {
+            color: #f8d64e;
+        }
+        .animate-bounce {
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-20px);}
+            60% {transform: translateY(-10px);}
+        }
+        .department-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .teacher-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Navigation -->
+    <nav class="bg-blue-700 text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-4">
+                    <a href="#" class="flex items-center space-x-2">
+                        <i class="fas fa-chalkboard-teacher text-2xl"></i>
+                        <span class="text-xl font-bold">TeacherReviewBD</span>
+                    </a>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#" class="hover:text-blue-200 transition">Home</a>
+                    <a href="#" class="hover:text-blue-200 transition">Universities</a>
+                    <a href="#" class="hover:text-blue-200 transition">Departments</a>
+                    <a href="#" class="hover:text-blue-200 transition">Top Teachers</a>
+                    <a href="#" class="hover:text-blue-200 transition">About</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="bg-blue-600 hover:bg-blue-800 px-4 py-2 rounded-lg transition">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Login
+                    </button>
+                    <button class="md:hidden" id="mobile-menu-button">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile menu -->
+            <div class="md:hidden hidden pt-4 pb-2" id="mobile-menu">
+                <a href="#" class="block py-2 hover:bg-blue-600 px-2 rounded">Home</a>
+                <a href="#" class="block py-2 hover:bg-blue-600 px-2 rounded">Universities</a>
+                <a href="#" class="block py-2 hover:bg-blue-600 px-2 rounded">Departments</a>
+                <a href="#" class="block py-2 hover:bg-blue-600 px-2 rounded">Top Teachers</a>
+                <a href="#" class="block py-2 hover:bg-blue-600 px-2 rounded">About</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumbs -->
+    <div class="container mx-auto px-4 py-3 text-sm text-gray-600">
+        <a href="#" class="hover:text-blue-600">Home</a> > 
+        <a href="#" class="hover:text-blue-600">Universities</a> > 
+        <a href="#" class="hover:text-blue-600">Private</a> > 
+        <a href="#" class="hover:text-blue-600">AIUB</a> > 
+        <span class="text-blue-700 font-medium">CSE Department</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-16">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Rate & Review Your Teachers</h1>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Share your experiences to help fellow students make informed decisions and encourage teaching excellence at AIUB</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <button class="bg-white text-blue-700 hover:bg-gray-100 px-6 py-3 rounded-lg font-semibold transition">
+                    <i class="fas fa-star mr-2"></i>Rate a Teacher
+                </button>
+                <button class="border-2 border-white hover:bg-blue-700 px-6 py-3 rounded-lg font-semibold transition">
+                    <i class="fas fa-search mr-2"></i>Find Teachers
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- University Selection -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Select Your University</h2>
+            <div class="max-w-2xl mx-auto bg-gray-100 rounded-xl p-6">
+                <h3 class="text-xl font-semibold mb-4">First, choose your university type:</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                    <button class="university-type-btn bg-blue-100 border-2 border-blue-300 hover:bg-blue-200 text-blue-800 py-4 px-6 rounded-lg transition flex items-center justify-center" data-type="public">
+                        <i class="fas fa-university mr-3 text-2xl"></i>
+                        <span class="font-medium">Public University</span>
+                    </button>
+                    <button class="university-type-btn bg-green-100 border-2 border-green-300 hover:bg-green-200 text-green-800 py-4 px-6 rounded-lg transition flex items-center justify-center" data-type="private">
+                        <i class="fas fa-school mr-3 text-2xl"></i>
+                        <span class="font-medium">Private University</span>
+                    </button>
+                </div>
+                
+                <div id="university-list" class="hidden">
+                    <h3 class="text-xl font-semibold mb-4">Now select your university:</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <!-- Universities will be loaded here dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured University - AIUB -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center mb-8">
+                <div class="md:w-1/3 mb-6 md:mb-0">
+                    <img src="https://via.placeholder.com/300x200?text=AIUB+Campus" alt="AIUB Campus" class="rounded-lg shadow-md w-full">
+                </div>
+                <div class="md:w-2/3 md:pl-12">
+                    <h2 class="text-3xl font-bold mb-4">American International University-Bangladesh (AIUB)</h2>
+                    <p class="text-gray-700 mb-4">AIUB is one of the leading private universities in Bangladesh, known for its quality education in engineering, business, and other disciplines. Help your fellow students by sharing honest reviews about your teachers.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Established: 1994</span>
+                        <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Location: Dhaka</span>
+                        <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Private University</span>
+                        <span class="bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full text-sm">UGC Approved</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Departments -->
+            <h3 class="text-2xl font-bold mb-6">Departments at AIUB</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <a href="#" class="department-card bg-white p-6 rounded-xl shadow-md transition duration-300">
+                    <div class="text-blue-600 mb-4">
+                        <i class="fas fa-laptop-code text-4xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Computer Science & Engineering (CSE)</h4>
+                    <p class="text-gray-600 text-sm">Rate and review CSE faculty members</p>
+                    <div class="mt-4 flex items-center text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="text-gray-700 ml-2 text-sm">4.5 (1,240 reviews)</span>
+                    </div>
+                </a>
+
+                <a href="#" class="department-card bg-white p-6 rounded-xl shadow-md transition duration-300">
+                    <div class="text-red-600 mb-4">
+                        <i class="fas fa-bolt text-4xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Electrical & Electronic Engineering (EEE)</h4>
+                    <p class="text-gray-600 text-sm">Evaluate EEE department teachers</p>
+                    <div class="mt-4 flex items-center text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span class="text-gray-700 ml-2 text-sm">4.0 (890 reviews)</span>
+                    </div>
+                </a>
+
+                <a href="#" class="department-card bg-white p-6 rounded-xl shadow-md transition duration-300">
+                    <div class="text-green-600 mb-4">
+                        <i class="fas fa-chart-line text-4xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Business Administration (BBA)</h4>
+                    <p class="text-gray-600 text-sm">Review BBA faculty members</p>
+                    <div class="mt-4 flex items-center text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="text-gray-700 ml-2 text-sm">4.8 (1,560 reviews)</span>
+                    </div>
+                </a>
+
+                <a href="#" class="department-card bg-white p-6 rounded-xl shadow-md transition duration-300">
+                    <div class="text-purple-600 mb-4">
+                        <i class="fas fa-gavel text-4xl"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">Law</h4>
+                    <p class="text-gray-600 text-sm">Evaluate law department faculty</p>
+                    <div class="mt-4 flex items-center text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <i class="far fa-star"></i>
+                        <span class="text-gray-700 ml-2 text-sm">3.7 (420 reviews)</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Rated Teachers -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold mb-2">Top Rated Teachers at AIUB</h2>
+            <p class="text-gray-600 mb-8">Based on student reviews and ratings</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Teacher Card 1 -->
+                <div class="teacher-card bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-start">
+                            <img src="https://via.placeholder.com/80?text=Prof.+A" alt="Professor A" class="w-16 h-16 rounded-full border-2 border-blue-200 mr-4">
+                            <div>
+                                <h3 class="font-bold text-lg">Dr. Mohammad Rahman</h3>
+                                <p class="text-gray-600 text-sm">Department of CSE</p>
+                                <div class="mt-2 flex items-center text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span class="text-gray-700 ml-2 text-sm">4.9 (328 reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-gray-700 text-sm italic">"Dr. Rahman explains complex concepts with clarity and always makes time for students. His CSE courses are challenging but rewarding."</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <a href="#" class="text-blue-600 hover:text-blue-800 text-sm font-medium">View Profile</a>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full">Rate This Teacher</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher Card 2 -->
+                <div class="teacher-card bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-start">
+                            <img src="https://via.placeholder.com/80?text=Prof.+B" alt="Professor B" class="w-16 h-16 rounded-full border-2 border-blue-200 mr-4">
+                            <div>
+                                <h3 class="font-bold text-lg">Dr. Fatima Ahmed</h3>
+                                <p class="text-gray-600 text-sm">Department of BBA</p>
+                                <div class="mt-2 flex items-center text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <span class="text-gray-700 ml-2 text-sm">4.8 (276 reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-gray-700 text-sm italic">"Dr. Ahmed brings real-world business experience to her lectures. Her case study approach makes learning practical and engaging."</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <a href="#" class="text-blue-600 hover:text-blue-800 text-sm font-medium">View Profile</a>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full">Rate This Teacher</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Teacher Card 3 -->
+                <div class="teacher-card bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden transition duration-300">
+                    <div class="p-6">
+                        <div class="flex items-start">
+                            <img src="https://via.placeholder.com/80?text=Prof.+C" alt="Professor C" class="w-16 h-16 rounded-full border-2 border-blue-200 mr-4">
+                            <div>
+                                <h3 class="font-bold text-lg">Dr. Abdullah Khan</h3>
+                                <p class="text-gray-600 text-sm">Department of EEE</p>
+                                <div class="mt-2 flex items-center text-yellow-400">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                    <span class="text-gray-700 ml-2 text-sm">4.6 (198 reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <p class="text-gray-700 text-sm italic">"Dr. Khan's lab sessions are exceptional. He has a talent for making electrical engineering concepts accessible to all students."</p>
+                        </div>
+                        <div class="mt-4 pt-4 border-t border-gray-100 flex justify-between items-center">
+                            <a href="#" class="text-blue-600 hover:text-blue-800 text-sm font-medium">View Profile</a>
+                            <button class="text-sm bg-blue-100 hover:bg-blue-200 text-blue-800 px-3 py-1 rounded-full">Rate This Teacher</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <a href="#" class="inline-block bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition">
+                    <i class="fas fa-list mr-2"></i>View All Teachers
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rating Form -->
+    <section class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md overflow-hidden">
+                <div class="bg-blue-700 text-white p-6">
+                    <h2 class="text-2xl font-bold">Rate Your Teacher</h2>
+                    <p class="opacity-90">Your honest feedback helps improve education quality</p>
+                </div>
+                <div class="p-6">
+                    <form id="rating-form">
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2" for="teacher">Select Teacher</label>
+                            <select id="teacher" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <option value="">-- Select a teacher --</option>
+                                <option value="1">Dr. Mohammad Rahman (CSE)</option>
+                                <option value="2">Dr. Fatima Ahmed (BBA)</option>
+                                <option value="3">Dr. Abdullah Khan (EEE)</option>
+                                <option value="4">Prof. Nusrat Jahan (Law)</option>
+                                <option value="5">Dr. Kamal Hossain (Architecture)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2">Overall Rating</label>
+                            <div class="rating-stars">
+                                <input id="star5" name="rating" type="radio" value="5" />
+                                <label for="star5" title="Excellent">★</label>
+                                <input id="star4" name="rating" type="radio" value="4" />
+                                <label for="star4" title="Good">★</label>
+                                <input id="star3" name="rating" type="radio" value="3" />
+                                <label for="star3" title="Average">★</label>
+                                <input id="star2" name="rating" type="radio" value="2" />
+                                <label for="star2" title="Poor">★</label>
+                                <input id="star1" name="rating" type="radio" value="1" />
+                                <label for="star1" title="Terrible">★</label>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2" for="comment">Your Review</label>
+                            <textarea id="comment" rows="5" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Share your experience with this teacher..."></textarea>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="block text-gray-700 font-medium mb-2">Rate Specific Aspects</label>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="text-gray-700">Teaching Clarity</label>
+                                    <input type="range" min="1" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                </div>
+                                <div>
+                                    <label class="text-gray-700">Grading Fairness</label>
+                                    <input type="range" min="1" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                </div>
+                                <div>
+                                    <label class="text-gray-700">Approachability</label>
+                                    <input type="range" min="1" max="10" value="5" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label class="flex items-center">
+                                <input type="checkbox" class="form-checkbox h-5 w-5 text-blue-600">
+                                <span class="ml-2 text-gray-700">Submit anonymously</span>
+                            </label>
+                        </div>
+                        
+                        <div class="flex justify-end">
+                            <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-medium transition">
+                                <i class="fas fa-paper-plane mr-2"></i>Submit Review
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">What Students Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-blue-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Rahim Khan</h4>
+                            <p class="text-gray-600 text-sm">CSE Student</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"This platform helped me choose the best teachers for my courses. The detailed reviews from fellow students made all the difference in my semester planning."</p>
+                    <div class="flex items-center text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-green-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Tasnim Ahmed</h4>
+                            <p class="text-gray-600 text-sm">BBA Student</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"I was able to avoid professors with unfair grading policies thanks to the honest reviews here. The rating system is comprehensive and really helpful."</p>
+                    <div class="flex items-center text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-purple-600 text-xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Sakib Hasan</h4>
+                            <p class="text-gray-600 text-sm">EEE Student</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-4">"The anonymous review option gave me the confidence to share my true experiences. I hope my feedback helps improve teaching quality at our university."</p>
+                    <div class="flex items-center text-yellow-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="py-16 bg-blue-700 text-white">
+        <div class="container mx-auto px-4 text-center">
+            <h2 class="text-3xl font-bold mb-4">Ready to Share Your Experience?</h2>
+            <p class="text-xl mb-8 max-w-2xl mx-auto">Your reviews help thousands of students make better academic decisions and encourage teachers to improve.</p>
+            <button class="bg-white text-blue-700 hover:bg-gray-100 px-8 py-4 rounded-lg font-bold text-lg transition animate-bounce">
+                <i class="fas fa-pen-alt mr-2"></i>Write a Review Now
+            </button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white pt-12 pb-6">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-chalkboard-teacher mr-2"></i> TeacherReviewBD
+                    </h3>
+                    <p class="text-gray-400">Empowering students to make informed academic choices through honest teacher reviews and ratings.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Universities</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Departments</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Top Teachers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">Submit Review</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Popular Universities</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">AIUB</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">BUET</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">DU</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">NSU</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition">BRAC</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Connect With Us</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-600 transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-blue-400 transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-red-600 transition">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center hover:bg-pink-600 transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-400">Email: info@teacherreviewbd.com</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">© 2023 TeacherReviewBD. All rights reserved.</p>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white text-sm transition">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // University type selection
+        const universityTypeBtns = document.querySelectorAll('.university-type-btn');
+        const universityList = document.getElementById('university-list');
+        
+        universityTypeBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const type = this.getAttribute('data-type');
+                universityList.classList.remove('hidden');
+                
+                // Clear previous selection highlights
+                universityTypeBtns.forEach(b => {
+                    b.classList.remove('ring-2', 'ring-offset-2');
+                    if (b.getAttribute('data-type') === 'public') {
+                        b.classList.remove('ring-blue-500');
+                    } else {
+                        b.classList.remove('ring-green-500');
+                    }
+                });
+                
+                // Highlight selected button
+                this.classList.add('ring-2', 'ring-offset-2');
+                if (type === 'public') {
+                    this.classList.add('ring-blue-500');
+                } else {
+                    this.classList.add('ring-green-500');
+                }
+                
+                // Load universities based on type
+                const universityListContainer = universityList.querySelector('.grid');
+                universityListContainer.innerHTML = '';
+                
+                const universities = type === 'public' ? 
+                    [
+                        {name: "University of Dhaka (DU)", established: 1921},
+                        {name: "Bangladesh University of Engineering & Technology (BUET)", established: 1962},
+                        {name: "University of Rajshahi (RU)", established: 1953},
+                        {name: "Jahangirnagar University (JU)", established: 1970},
+                        {name: "Chittagong University (CU)", established: 1966},
+                        {name: "Bangladesh Agricultural University (BAU)", established: 1961}
+                    ] : 
+                    [
+                        {name: "American International University-Bangladesh (AIUB)", established: 1994},
+                        {name: "North South University (NSU)", established: 1992},
+                        {name: "BRAC University", established: 2001},
+                        {name: "East West University (EWU)", established: 1996},
+                        {name: "Daffodil International University (DIU)", established: 2002},
+                        {name: "Independent University, Bangladesh (IUB)", established: 1993}
+                    ];
+                
+                universities.forEach(univ => {
+                    const universityCard = document.createElement('div');
+                    universityCard.className = 'bg-white p-4 rounded-lg shadow-sm border border-gray-200 hover:border-blue-300 transition cursor-pointer';
+                    universityCard.innerHTML = `
+                        <h4 class="font-bold mb-1">${univ.name}</h4>
+                        <p class="text-gray-600 text-sm">Est. ${univ.established}</p>
+                        <div class="mt-2 flex justify-end">
+                            <span class="text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded-full">View</span>
+                        </div>
+                    `;
+                    universityCard.addEventListener('click', function() {
+                        // Here you would typically redirect to the university page
+                        alert(`Loading ${univ.name} page...`);
+                    });
+                    universityListContainer.appendChild(universityCard);
+                });
+            });
+        });
+
+        // Rating form submission
+        document.getElementById('rating-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your review! Your feedback has been submitted.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
